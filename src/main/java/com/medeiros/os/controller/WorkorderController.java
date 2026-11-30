@@ -48,7 +48,7 @@ public class WorkorderController {
 
     }
 
-    @PatchMapping("/{id}/conclude")
+    @PatchMapping("/{id}/complete")
     public ResponseEntity<WorkorderResponseDTO> concludeWO(@PathVariable UUID id){
 
         return ResponseEntity.ok(workorderService.concludeWO(id));
