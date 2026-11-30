@@ -7,11 +7,9 @@ import com.medeiros.os.dto.equipment.EquipmentResponseDTO;
 import com.medeiros.os.dto.workorder.WorkorderRequestDTO;
 import com.medeiros.os.dto.workorder.WorkorderResponseDTO;
 
+import com.medeiros.os.enums.Priority;
 import com.medeiros.os.enums.Status;
-import com.medeiros.os.exceptions.CantConcludeWOException;
-import com.medeiros.os.exceptions.CantStartWOException;
-import com.medeiros.os.exceptions.EquipmentInactiveException;
-import com.medeiros.os.exceptions.WoIDNotExistsException;
+import com.medeiros.os.exceptions.*;
 import com.medeiros.os.repository.WorkorderRepository;
 import jakarta.persistence.*;
 import lombok.RequiredArgsConstructor;
@@ -72,6 +70,27 @@ public class WorkorderService {
         }
 
         workorder.setStatus(Status.CONC);
+        workorder.setClosedAt(LocalDateTime.now());
+        workorderRepository.save(workorder);
+
+        return workorderToDTO(workorder);
+
+
+    }
+
+
+    public WorkorderResponseDTO cancelWO(UUID id){
+
+        Workorder workorder = workorderRepository.findById(id)
+                .orElseThrow(() -> new WoIDNotExistsException("Does not have a work order created with this ID " + id));
+
+        if (workorder.getStatus() == Status.CONC){
+
+            throw new CantCancelWOException("Is not possible to CANCEL a COMPLETED workorder: " + workorder.getStatus());
+
+        }
+
+        workorder.setStatus(Status.CANC);
         workorder.setClosedAt(LocalDateTime.now());
         workorderRepository.save(workorder);
 
