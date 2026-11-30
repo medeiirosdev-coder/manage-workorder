@@ -63,7 +63,7 @@ public class WorkorderService {
         Workorder workorder = workorderRepository.findById(id)
                 .orElseThrow(() -> new WoIDNotExistsException("Does not have a work order created with this ID " + id));
 
-        if (workorder.getStatus() != Status.OPEN){
+        if (workorder.getStatus() != Status.EMAND){
 
             throw new CantConcludeWOException("The status of work order must be EMAND to conclude. Actual status: " + workorder.getStatus());
 
