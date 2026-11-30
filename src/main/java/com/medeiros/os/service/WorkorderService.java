@@ -126,6 +126,8 @@ public class WorkorderService {
 
             EquipmentResponseDTO equipmentResponseDTO = equipmentService.findEquipment(woRequestDTO.equipmentCode());
 
+            checkPriorityOpenedWO(equipmentResponseDTO.code());
+
             if (!equipmentResponseDTO.active()){
 
                 throw new EquipmentInactiveException("The Equipment is inactive. Is not possible to open a work order.");
