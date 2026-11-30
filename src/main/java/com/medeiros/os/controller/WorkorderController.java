@@ -55,4 +55,11 @@ public class WorkorderController {
 
     }
 
+    @PatchMapping("/{id}/cancel")
+    public ResponseEntity<WorkorderResponseDTO> cancelWO(@PathVariable UUID id){
+
+        return ResponseEntity.ok(workorderService.cancelWO(id));
+
+    }
+
 }
