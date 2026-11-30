@@ -64,6 +64,21 @@ public class GlobalExceptionHandler {
         return buildError(HttpStatus.BAD_REQUEST,ex.getMessage(), request);
     }
 
+    @ExceptionHandler(CantConcludeWOException.class)
+    public ResponseEntity<ApiError> handleCantConclude(CantConcludeWOException ex, HttpServletRequest request){
+        return buildError(HttpStatus.BAD_REQUEST,ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(CriticalWOAlreadyExists.class)
+    public ResponseEntity<ApiError> handleCriticalWO(CriticalWOAlreadyExists ex, HttpServletRequest request){
+        return buildError(HttpStatus.BAD_REQUEST,ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(CantCancelWOException.class)
+    public ResponseEntity<ApiError> handleCantCancel(CantCancelWOException ex, HttpServletRequest request){
+        return buildError(HttpStatus.BAD_REQUEST,ex.getMessage(), request);
+    }
+
     @ExceptionHandler(EquipmentInactiveException.class)
     public ResponseEntity<ApiError> handleEquipmentInactive(EquipmentInactiveException ex, HttpServletRequest request){
 
