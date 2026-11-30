@@ -101,6 +101,25 @@ public class WorkorderService {
 
     }
 
+    public void checkPriorityOpenedWO(String code){
+
+        List<Workorder> woList = workorderRepository.findAll()
+                .stream()
+                .filter(wo -> wo.getEquipment().getCode().equals(code))
+                .toList();
+
+        for (Workorder wo : woList){
+
+            if(wo.getPriority().equals(Priority.CRITICAL) && wo.getStatus() != Status.CONC){
+
+                throw new CriticalWOAlreadyExists("It is possible to create one CRITICAL work order per equipment");
+
+            }
+
+        }
+
+    }
+
     public WorkorderResponseDTO createWO(WorkorderRequestDTO woRequestDTO){
 
             Workorder wo = new Workorder();
